@@ -22,6 +22,50 @@
     });
   }
 
+  // Benefits navigator tabs
+  var tabs = document.querySelectorAll('.nav-tab');
+  var panels = document.querySelectorAll('.nav-panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+        t.setAttribute('tabindex', '-1');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      tab.setAttribute('tabindex', '0');
+
+      panels.forEach(function (panel) {
+        var isTarget = panel.id === tab.getAttribute('aria-controls');
+        panel.hidden = !isTarget;
+        panel.classList.toggle('is-active', isTarget);
+      });
+    });
+  });
+
+  // Ways-to-redeem category filter
+  var filterPills = document.querySelectorAll('.filter-pill');
+  var rewardPhotos = document.querySelectorAll('.reward-photo');
+
+  filterPills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      filterPills.forEach(function (p) {
+        p.classList.remove('is-active');
+        p.setAttribute('aria-pressed', 'false');
+      });
+      pill.classList.add('is-active');
+      pill.setAttribute('aria-pressed', 'true');
+
+      var filter = pill.getAttribute('data-filter');
+      rewardPhotos.forEach(function (photo) {
+        var show = filter === 'all' || photo.getAttribute('data-category') === filter;
+        photo.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
   // Accordion (FAQ)
   var triggers = document.querySelectorAll('.accordion-trigger');
   triggers.forEach(function (trigger) {

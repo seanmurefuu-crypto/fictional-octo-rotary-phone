@@ -23,9 +23,8 @@
     </a>
 
     <nav class="main-nav" id="main-nav" aria-label="Primary">
-      <a href="#how-it-works">How it works</a>
-      <a href="#rewards">Rewards</a>
-      <a href="#credit">Credit building</a>
+      <a href="#navigator">How it works</a>
+      <a href="#ways-to-redeem">Rewards</a>
       <a href="#faq">FAQ</a>
     </nav>
 
@@ -42,38 +41,22 @@
 
   <!-- HERO -->
   <section class="hero" id="top">
+    <div class="hero-map" aria-hidden="true">
+      <div class="hero-pin hero-pin--1"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21V10l8-6 8 6v11h-5v-6H9v6H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>You pay rent<span class="hero-pin-sub">+950 pts</span></div>
+      <div class="hero-pin hero-pin--2"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Credit reported<span class="hero-pin-sub">Month 6</span></div>
+      <div class="hero-pin hero-pin--3"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Redeem for data<span class="hero-pin-sub">200 pts</span></div>
+    </div>
+
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Built for renters in South Africa</p>
         <h1>Turn your rent into rewards. <span class="text-accent">And a credit score.</span></h1>
         <p class="hero-sub">Bild lets you earn points on every rent payment and builds your credit history along the way — so paying rent finally counts for something more.</p>
         <div class="hero-actions">
-          <a href="#waitlist" class="btn btn-primary btn-lg">Join the waitlist</a>
-          <a href="#how-it-works" class="btn btn-ghost btn-lg">See how it works</a>
+          <a href="#waitlist" class="btn btn-primary btn-lg">Start earning today</a>
+          <a href="#navigator" class="btn btn-ghost btn-lg">See how it works</a>
         </div>
         <p class="hero-note">No fees on rent payments. No credit card required to start.</p>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="phone-mock">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="app-card app-card--balance">
-              <span class="app-card-label">This month's rent</span>
-              <span class="app-card-value">R 9,500</span>
-              <span class="app-card-pill">+950 points earned</span>
-            </div>
-            <div class="app-card app-card--credit">
-              <span class="app-card-label">Credit building</span>
-              <div class="credit-bar"><span style="width:64%"></span></div>
-              <span class="app-card-sub">On track — 6 months reported</span>
-            </div>
-            <div class="app-card app-card--reward">
-              <span class="app-card-label">Redeem</span>
-              <span class="app-card-sub">Data · Streaming · Travel · Groceries</span>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -100,83 +83,144 @@
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section" id="how-it-works">
+  <!-- BENEFITS NAVIGATOR (tabbed, like Rent / Neighborhood / Rewards) -->
+  <section class="section navigator" id="navigator">
+    <div class="container">
+      <div role="tablist" class="nav-tabs" aria-label="Bild benefits">
+        <button class="nav-tab is-active" role="tab" id="tab-rent" aria-controls="panel-rent" aria-selected="true" data-tab="rent">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11h-5v-6H9v6H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Rent
+        </button>
+        <button class="nav-tab" role="tab" id="tab-rewards" aria-controls="panel-rewards" aria-selected="false" data-tab="rewards" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7H4v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 7h20v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7V4a2 2 0 1 0-2 2h2ZM12 7V4a2 2 0 1 1 2 2h-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Rewards
+        </button>
+        <button class="nav-tab" role="tab" id="tab-credit" aria-controls="panel-credit" aria-selected="false" data-tab="credit" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Credit
+        </button>
+      </div>
+
+      <div class="nav-panels">
+        <div class="nav-panel is-active" id="panel-rent" role="tabpanel" aria-labelledby="tab-rent">
+          <div class="nav-panel-copy">
+            <p class="eyebrow">Rent</p>
+            <h2>Earn points on every rent payment</h2>
+            <p>Link your bank account and pay rent the way you already do — by EFT, debit order, or card. Your landlord gets paid the same way, on the same schedule; Bild just tracks it in the background and turns it into points.</p>
+            <a href="#waitlist" class="btn btn-primary">Start earning today</a>
+          </div>
+          <div class="nav-panel-visual" aria-hidden="true">
+            <div class="visual-photo visual-photo--rent">
+              <div class="visual-overlay-card">
+                <div class="overlay-row"><span>Your rent</span><strong>R 9,500</strong></div>
+                <div class="overlay-row"><span>Rewards</span><strong class="text-accent">950 pts</strong></div>
+                <div class="overlay-methods">EFT &nbsp;·&nbsp; Debit order &nbsp;·&nbsp; Card</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-panel" id="panel-rewards" role="tabpanel" aria-labelledby="tab-rewards" hidden>
+          <div class="nav-panel-copy">
+            <p class="eyebrow">Rewards</p>
+            <h2>Rent already costs you enough. Now it pays you back.</h2>
+            <p>Every rand of rent earns points — redeemable for the stuff that actually matters to your budget and your social life: data, streaming, groceries, and travel.</p>
+            <a href="#ways-to-redeem" class="btn btn-primary">See ways to redeem</a>
+          </div>
+          <div class="nav-panel-visual" aria-hidden="true">
+            <div class="visual-photo visual-photo--rewards">
+              <div class="visual-overlay-card visual-overlay-card--wide">
+                <div class="overlay-row"><span>Points balance</span><strong>4,200 pts</strong></div>
+                <div class="overlay-chips">
+                  <span class="overlay-chip">Data</span>
+                  <span class="overlay-chip">Streaming</span>
+                  <span class="overlay-chip">Groceries</span>
+                  <span class="overlay-chip">Travel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-panel" id="panel-credit" role="tabpanel" aria-labelledby="tab-credit" hidden>
+          <div class="nav-panel-copy">
+            <p class="eyebrow">Credit building</p>
+            <h2>Credit building in South Africa is broken for young renters. We're fixing that.</h2>
+            <p>Most Gen Z renters have a "thin" credit file — little to no history with the bureaus — which makes it harder to get a loan, a car, or even a cellphone contract later. Bild reports your on-time rent history to help build a credit profile from something you're already doing.</p>
+            <a href="#faq" class="link-arrow">Learn how credit reporting works &rarr;</a>
+          </div>
+          <div class="nav-panel-visual" aria-hidden="true">
+            <div class="credit-panel">
+              <span class="credit-panel-label">Credit profile</span>
+              <div class="credit-score-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" class="ring-track"/>
+                  <circle cx="60" cy="60" r="52" class="ring-fill"/>
+                </svg>
+                <span class="credit-score-value">Building</span>
+              </div>
+              <p class="credit-panel-note">Reported monthly from your first payment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAYS TO REDEEM (filterable, like Dining / Pharmacy / Fitness / Rideshare) -->
+  <section class="section section-alt" id="ways-to-redeem">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Rent day, reworked.</h2>
-        <p class="section-sub">Three steps. No change to how your landlord gets paid.</p>
+        <p class="eyebrow">Ways to redeem</p>
+        <h2>Points for the things you already spend on</h2>
+        <p class="section-sub">Filter by category — every reward comes from the rent you're already paying.</p>
       </div>
 
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">01</span>
-          <h3>Pay rent through Bild</h3>
-          <p>Link your bank account and pay rent the same way you already do — by card, EFT, or debit order. Your landlord gets paid on time, every time.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">02</span>
-          <h3>Earn points automatically</h3>
-          <p>Every on-time payment earns Bild points. No sign-up forms to fill in each month, no minimum spend — it just happens in the background.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">03</span>
-          <h3>Build credit, redeem rewards</h3>
-          <p>Your rent history gets reported to build your credit profile, while your points convert into things you'll actually use.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- REWARDS -->
-  <section class="section section-alt" id="rewards">
-    <div class="container split">
-      <div class="split-copy">
-        <p class="eyebrow">Rewards</p>
-        <h2>Rent already costs you enough. Now it pays you back.</h2>
-        <p>Every rand of rent earns points — redeemable for the stuff that actually matters to your budget and your social life.</p>
-        <ul class="check-list">
-          <li>Mobile data &amp; airtime</li>
-          <li>Streaming subscriptions</li>
-          <li>Groceries &amp; takeout</li>
-          <li>Flights &amp; travel</li>
-        </ul>
-        <a href="#waitlist" class="btn btn-primary">Start earning</a>
+      <div class="filter-pills" role="tablist" aria-label="Reward category">
+        <button class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-pill" data-filter="data" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20v-4M9 20v-8M14 20V8M19 20V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Data
+        </button>
+        <button class="filter-pill" data-filter="streaming" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 5v14l12-7L7 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Streaming
+        </button>
+        <button class="filter-pill" data-filter="groceries" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l-1.5 11a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6"/></svg>
+          Groceries
+        </button>
+        <button class="filter-pill" data-filter="travel" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 16 20-7-7 20-3-8-8-3-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Travel
+        </button>
       </div>
-      <div class="split-visual" aria-hidden="true">
-        <div class="reward-grid">
-          <div class="reward-tile">Data</div>
-          <div class="reward-tile">Streaming</div>
-          <div class="reward-tile">Groceries</div>
-          <div class="reward-tile">Travel</div>
+
+      <div class="reward-tiles">
+        <div class="reward-photo reward-photo--data" data-category="data">
+          <span class="reward-photo-caption"><strong>Free 5GB data bundle</strong>Every month, automatically</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CREDIT BUILDING -->
-  <section class="section" id="credit">
-    <div class="container split split-reverse">
-      <div class="split-visual" aria-hidden="true">
-        <div class="credit-panel">
-          <span class="credit-panel-label">Credit profile</span>
-          <div class="credit-score-ring">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="52" class="ring-track"/>
-              <circle cx="60" cy="60" r="52" class="ring-fill"/>
-            </svg>
-            <span class="credit-score-value">Building</span>
-          </div>
-          <p class="credit-panel-note">Reported monthly from your first payment</p>
+        <div class="reward-photo reward-photo--data-2" data-category="data">
+          <span class="reward-photo-caption"><strong>Airtime top-ups</strong>Redeem in seconds</span>
         </div>
-      </div>
-      <div class="split-copy">
-        <p class="eyebrow">Credit building</p>
-        <h2>Credit building in South Africa is broken for young renters. We're fixing that.</h2>
-        <p>Most Gen Z renters have a "thin" credit file — little to no history with the bureaus — which makes it harder to get a loan, a car, or even a cellphone contract later. But you're already proving you're reliable: you pay rent on time, every month.</p>
-        <p>Bild reports that history to help build a credit profile from something you're already doing, instead of asking you to take on debt just to prove you can handle it.</p>
-        <a href="#faq" class="link-arrow">Learn how credit reporting works &rarr;</a>
+        <div class="reward-photo reward-photo--streaming" data-category="streaming">
+          <span class="reward-photo-caption"><strong>A free month of streaming</strong>On your favourite platform</span>
+        </div>
+        <div class="reward-photo reward-photo--streaming-2" data-category="streaming">
+          <span class="reward-photo-caption"><strong>Split the subscription</strong>With points, not your wallet</span>
+        </div>
+        <div class="reward-photo reward-photo--groceries" data-category="groceries">
+          <span class="reward-photo-caption"><strong>R100 off your grocery run</strong>At major retailers</span>
+        </div>
+        <div class="reward-photo reward-photo--groceries-2" data-category="groceries">
+          <span class="reward-photo-caption"><strong>Stock up, guilt-free</strong>Points cover the basics</span>
+        </div>
+        <div class="reward-photo reward-photo--travel" data-category="travel">
+          <span class="reward-photo-caption"><strong>Save toward your next flight</strong>Points convert to travel credit</span>
+        </div>
+        <div class="reward-photo reward-photo--travel-2" data-category="travel">
+          <span class="reward-photo-caption"><strong>Cover your ride</strong>To viewings, to work, to anywhere</span>
+        </div>
       </div>
     </div>
   </section>
@@ -302,9 +346,8 @@
     <nav class="footer-links" aria-label="Footer">
       <div>
         <h4>Product</h4>
-        <a href="#how-it-works">How it works</a>
-        <a href="#rewards">Rewards</a>
-        <a href="#credit">Credit building</a>
+        <a href="#navigator">How it works</a>
+        <a href="#ways-to-redeem">Rewards</a>
       </div>
       <div>
         <h4>Company</h4>
